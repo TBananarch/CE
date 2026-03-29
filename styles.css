@@ -1,0 +1,180 @@
+﻿:root {
+  --bg: #f4f1e8;
+  --panel: #fffef8;
+  --ink: #17212b;
+  --muted: #516270;
+  --border: #d7d3c8;
+  --manhattan: #c0392b;
+  --brooklyn: #1f618d;
+  --queens: #239b56;
+  --bronx: #8e44ad;
+  --staten: #d35400;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--ink);
+  background: radial-gradient(circle at 20% 10%, #ffffff, var(--bg));
+}
+
+.layout {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 340px 1fr;
+}
+
+.panel {
+  border-right: 1px solid var(--border);
+  padding: 1rem 1rem 1.25rem;
+  background: var(--panel);
+}
+
+.live-datetime {
+  margin: 0 0 0.45rem;
+  font-size: 0.86rem;
+  color: var(--muted);
+  letter-spacing: 0.01em;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.4rem;
+  line-height: 1.2;
+}
+
+.subtitle {
+  margin: 0.55rem 0 1rem;
+  color: var(--muted);
+}
+
+.toggle-row {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0 0 1rem;
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+
+.toggle-row input {
+  margin: 0;
+}
+
+.mode-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+.mode-btn {
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 0.45rem 0.7rem;
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+
+.mode-btn.is-active {
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
+}
+
+.stats {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.7rem;
+  background: #fff;
+  margin-bottom: 1rem;
+}
+
+.stats p {
+  margin: 0.35rem 0;
+}
+
+.legend {
+  display: grid;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+}
+
+.legend span {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.92rem;
+}
+
+.dot {
+  width: 0.82rem;
+  height: 0.82rem;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.manhattan { background: var(--manhattan); }
+.brooklyn { background: var(--brooklyn); }
+.queens { background: var(--queens); }
+.bronx { background: var(--bronx); }
+.staten { background: var(--staten); }
+.structural { background: #cc0000; }
+.nonstructural { background: #ff69b4; }
+.farhighlight { background: #ff8c00; }
+.farlow { background: #4f772d; }
+.farborderline { background: #c9b458; }
+.faremerging { background: #ff8c00; }
+.farstrong { background: #d64545; }
+.farextreme { background: #7f1d1d; }
+
+.note {
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+#map {
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+}
+
+.map-wrap {
+  position: relative;
+}
+
+.map-switch {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  z-index: 700;
+  width: 210px;
+  backdrop-filter: blur(4px);
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.2rem;
+}
+
+@media (max-width: 860px) {
+  .layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 65vh;
+  }
+
+  .panel {
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  #map {
+    min-height: 65vh;
+  }
+}

@@ -1,0 +1,39 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NYC Demolition Permit Map | Source: data.cityofnewyork.us</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="layout">
+    <section class="panel">
+      <p class="live-datetime" id="live-datetime" aria-live="polite"></p>
+      <h1>NYC Demolition Permit Filings</h1>
+      <p class="subtitle">Map of permits filed for demolition in New York City. Source website: data.cityofnewyork.us</p>
+      <label class="toggle-row" for="toggle-demo">
+        <input id="toggle-demo" type="checkbox" />
+        <span>Show demolition permit layer</span>
+      </label>
+      <div class="stats" id="stats"></div>
+      <div class="legend">
+        <span><i class="dot faremerging"></i>FAR 1.5 - 2.0: medium</span>
+        <span><i class="dot farstrong"></i>FAR 2.0 - 3.0: high</span>
+        <span><i class="dot farextreme"></i>FAR &gt;= 3.0: very high</span>
+        <span><i class="dot structural"></i>Red: Full/Partial Structural Demolition</span>
+        <span><i class="dot nonstructural"></i>Pink: Non-structural Demolition</span>
+      </div>
+      <p class="note">Data is fetched live from NYC Open Data and enriched through a local PLUTO lookup service for zoning and FAR metrics.</p>
+    </section>
+    <section class="map-wrap">
+      <section id="map" aria-label="Map of New York City demolition permits"></section>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="app.js?v=20260317-5"></script>
+</body>
+</html>
+

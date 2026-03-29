@@ -1,0 +1,28 @@
+Metadata-Version: 2.4
+Name: ce-tools
+Version: 0.1.0
+Summary: Python utilities for the CE workspace.
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+Requires-Dist: pandas<3,>=2.2
+
+# CE Python Setup
+
+This workspace now includes a minimal Python package setup.
+
+## Layout
+
+- `pyproject.toml`: dependency and package configuration
+- `src/ce_tools/`: importable Python package
+- `scripts/example_pluto.py`: example script that reads the local PLUTO CSV
+
+## Quick start
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -e .
+python scripts/example_pluto.py
+```
+

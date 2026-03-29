@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+.vscode/
+data/
+nyc_pluto_25v4_csv/
+nyc_pluto_25v4_csv.zip
